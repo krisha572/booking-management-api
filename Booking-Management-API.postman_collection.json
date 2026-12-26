@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Booking Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:5000/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test User\",\"email\":\"testuser123@gmail.com\",\"password\":\"Test@12345\"}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:5000/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"testuser123@gmail.com\",\"password\":\"Test@12345\"}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:5000/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookingDate\":\"2027-01-15\",\"timeSlot\":\"10:00 AM\",\"items\":[{\"productName\":\"Laptop\",\"quantity\":1,\"price\":500}],\"totalAmount\":500}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Get My Bookings",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/bookings?limit=2"
+      }
+    },
+    {
+      "name": "Get Booking By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/bookings/BOOKING_ID"
+      }
+    },
+    {
+      "name": "Update Booking",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:5000/api/bookings/BOOKING_ID",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"timeSlot\":\"11:00 AM\"}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:5000/api/bookings/BOOKING_ID/cancel"
+      }
+    },
+    {
+      "name": "Add to Waitlist",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:5000/api/waitlist",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookingDate\":\"2027-01-16\",\"timeSlot\":\"11:00 AM\",\"items\":[{\"productName\":\"Mobile\",\"quantity\":1,\"price\":15000}],\"totalAmount\":15000}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Get My Waitlist",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/waitlist?limit=2"
+      }
+    }
+  ]
+}
